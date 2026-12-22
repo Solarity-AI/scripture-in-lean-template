@@ -23,13 +23,15 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 | --- | --- | --- |
 | The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](SampleLean/generated/Texts.lean) |
 | Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](SampleLean/generated/Topics.lean) |
+| A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](Scripture/Calendar/Basic.lean) |
 
 | Not proven | Why |
 | --- | --- |
 | Which reading is right | Readings are shown side by side, with no verdict |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
+| On which evening an observed month begins | The calendars here are calculated; a sighted moon is not a calculation |
 
-All 3 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
+All 9 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
 <!-- claims:end -->
 
 ## The rules every repo inherits

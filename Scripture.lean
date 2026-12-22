@@ -8,3 +8,9 @@ import Scripture.Kernel.Tension
 import Scripture.Kernel.Text
 import Scripture.Kernel.Repo
 import Scripture.Cli
+import Scripture.Calendar.Basic
+import Scripture.Calendar.Easter
+import Scripture.Calendar.Hebrew
+import Scripture.Calendar.Islamic
+import Scripture.Calendar.Known
+import Scripture.Calendar.Solar
