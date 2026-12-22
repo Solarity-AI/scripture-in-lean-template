@@ -1,0 +1,12 @@
+name = "scripture-in-lean-template"
+defaultTargets = ["Scripture", "SampleLean", "scripture"]
+
+[[lean_lib]]
+name = "Scripture"
+
+[[lean_lib]]
+name = "SampleLean"
+
+[[lean_exe]]
+name = "scripture"
+root = "Main"
