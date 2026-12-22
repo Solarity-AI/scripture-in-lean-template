@@ -2,7 +2,7 @@
 
 # Scripture in Lean: the template
 
-**Live sample: https://solarity-ai.github.io/scripture-in-lean-template/**
+**Live demo:** https://solarity-ai.github.io/scripture-in-lean-template/
 
 The shared parts of every scripture repo by Solarity AI: a pinned text, cited readings side by side, and claims that Lean 4 (a proof language in which a machine checks every step) proves about them.
 
@@ -19,17 +19,17 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 ## What is proven, and what is not
 
 <!-- claims:start -->
-| Claim | Theorem | File |
-| --- | --- | --- |
-| The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](SampleLean/generated/Texts.lean) |
-| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](SampleLean/generated/Topics.lean) |
-| A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](Scripture/Calendar/Basic.lean) |
+| Claim | Theorem | File | State |
+| --- | --- | --- | --- |
+| The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](SampleLean/generated/Texts.lean) | proven |
+| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](SampleLean/generated/Topics.lean) | proven |
+| A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](Scripture/Calendar/Basic.lean) | proven |
 
-| Not proven | Why |
-| --- | --- |
-| Which reading is right | Readings are shown side by side, with no verdict |
-| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
-| On which evening an observed month begins | The calendars here are calculated; a sighted moon is not a calculation |
+| Claim | Why | State |
+| --- | --- | --- |
+| Which reading is right | Readings are shown side by side, with no verdict | not proven |
+| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
+| On which evening an observed month begins | The calendars here are calculated; a sighted moon is not a calculation | not proven |
 
 All 9 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md).
 <!-- claims:end -->

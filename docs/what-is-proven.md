@@ -7,25 +7,25 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 
 ## Proven
 
-| Claim | Theorem | File |
+| Claim | Theorem | File | State |
+| --- | --- | --- | --- |
+| The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
+| The King James text opens and ends where the canon says | `textKjv_matches` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
+| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](../SampleLean/generated/Topics.lean) | proven |
+| A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](../Scripture/Calendar/Basic.lean) | proven |
+| A year of the fixed Hebrew calendar has 353, 354, 355, 383, 384 or 385 days, from year 2 on | `Scripture.Calendar.Hebrew.year_lengths` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) | proven |
+| The Hebrew New Year never falls on a Sunday, a Wednesday or a Friday, from year 2 on | `Scripture.Calendar.Hebrew.new_year_weekday` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) | proven |
+| The Western Easter falls from 22 March to 25 April in the Gregorian calendar | `Scripture.Calendar.Western.easter_range` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) | proven |
+| The Eastern Easter falls from 22 March to 25 April in the Julian calendar | `Scripture.Calendar.Eastern.easter_range` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) | proven |
+| The calendars give 26 dates and 14 Easter Sundays as they are published | `Scripture.Calendar.published_dates` | [Scripture/Calendar/Known.lean](../Scripture/Calendar/Known.lean) | proven |
+
+## Not proven yet
+
+| Claim | Why | State |
 | --- | --- | --- |
-| The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) |
-| The King James text opens and ends where the canon says | `textKjv_matches` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) |
-| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](../SampleLean/generated/Topics.lean) |
-| A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](../Scripture/Calendar/Basic.lean) |
-| A year of the fixed Hebrew calendar has 353, 354, 355, 383, 384 or 385 days, from year 2 on | `Scripture.Calendar.Hebrew.year_lengths` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) |
-| The Hebrew New Year never falls on a Sunday, a Wednesday or a Friday, from year 2 on | `Scripture.Calendar.Hebrew.new_year_weekday` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) |
-| The Western Easter falls from 22 March to 25 April in the Gregorian calendar | `Scripture.Calendar.Western.easter_range` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) |
-| The Eastern Easter falls from 22 March to 25 April in the Julian calendar | `Scripture.Calendar.Eastern.easter_range` | [Scripture/Calendar/Easter.lean](../Scripture/Calendar/Easter.lean) |
-| The calendars give 26 dates and 14 Easter Sundays as they are published | `Scripture.Calendar.published_dates` | [Scripture/Calendar/Known.lean](../Scripture/Calendar/Known.lean) |
-
-## Not proven
-
-| Not proven | Why |
-| --- | --- |
-| Which reading is right | Readings are shown side by side, with no verdict |
-| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
-| On which evening an observed month begins | The calendars here are calculated; a sighted moon is not a calculation |
+| Which reading is right | Readings are shown side by side, with no verdict | not proven |
+| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
+| On which evening an observed month begins | The calendars here are calculated; a sighted moon is not a calculation | not proven |
 
 ## How to check it yourself
 
