@@ -54,6 +54,7 @@ function reading(site, r) {
 
 function start(site, page) {
   $("repo").href = `https://github.com/Solarity-AI/${page.repo}`;
+  for (const x of page.pages) { const a = el("a", "", x.title); a.href = x.path; $("pages").append(a); }
   const t = site.totals;
   const stats = [[page.proved.length, "claims proven in Lean"], [t.verses, `verses in ${many(t.chapters, "chapter", "chapters")}`],
     [t.readings, `cited readings on ${many(t.topics, "topic", "topics")}`], [site.schools.length, "schools side by side"]];
@@ -65,7 +66,7 @@ function start(site, page) {
   const rest = page.proved.filter((c) => !c.headline);
   if (rest.length) {
     const rows = rest.map((c) => [c.claim, el("code", "", c.theorem), file(c)]);
-    $("limits").before(card("More proven claims", many(rest.length, "claim", "claims"), el("div", "card-body", table(["Claim", "Theorem", "File"], rows))));
+    $("limits").before(card("More proven claims", many(rest.length, "claim", "claims"), el("div", "card-body stack", table(["Claim", "Theorem", "File"], rows))));
   }
   $("limits-count").textContent = many(page.notProved.length, "limit", "limits");
   $("limits-body").append(table(["Not proven", "Why"], page.notProved.map((c) => [c.claim, c.why])));
@@ -76,7 +77,8 @@ function start(site, page) {
 
   $("sources").append(...page.texts.map((x) => {
     const n = site.texts.find((s) => s.id === x.id).units;
-    return card(x.name, many(n, "line", "lines"), el("div", "card-body", el("p", "", `License: ${x.license}`), el("p", "", link(x.source, x.source))));
+    return card(x.name, many(n, "line", "lines"), el("div", "card-body", el("p", "", `License: ${x.license}`), el("p", "", link(x.source, x.source)),
+      el("p", "muted", "The full text is pinned in the repo. This page shows only the verses the topics name.")));
   }));
 
   const option = (value, text) => { const o = el("option", "", text); o.value = value; return o; };
@@ -86,6 +88,10 @@ function start(site, page) {
   for (const f of FILTERS) if (asked.has(f)) $(f).value = asked.get(f);
   if (!$("sort").value) $("sort").value = "school";
 
+  const names = Object.fromEntries(site.schools.map((s) => [s.id, s.name.toLowerCase().split(/[^\p{L}\p{N}]+/u)]));
+  const has = (x, r, w) => `${r.scholar} ${r.work} ${r.locator} ${r.claim} ${r.verses.join(" ")} ${x.title}`.toLowerCase().includes(w)
+    || names[r.school].some((n) => n.startsWith(w));
+  let wasNarrowed = false;
   function show() {
     const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
     const topic = $("topic").value, school = $("school").value, sort = $("sort").value;
@@ -96,20 +102,24 @@ function start(site, page) {
       scholar: (a, b) => a.scholar.localeCompare(b.scholar),
     }[sort];
     const narrowed = Boolean(words.length || topic || school);
+    // A new order keeps the topics open that were open; clearing a search closes what it had opened.
+    const open = new Set([...document.querySelectorAll("#topics details[open] .card-title")].map((e) => e.textContent));
     let found = 0;
     const cards = [];
     for (const x of site.topics) {
       if (topic && x.id !== topic) continue;
       const hits = x.readings.filter((r) => (!school || r.school === school) &&
-        words.every((w) => `${r.scholar} ${r.work} ${r.claim} ${r.verses.join(" ")} ${x.title}`.toLowerCase().includes(w)));
+        words.every((w) => has(x, r, w)));
       if (!hits.length) continue;
       found += hits.length;
       const body = el("div", "card-body", el("p", "", x.summary), verses(site, x.keyVerses),
         el("div", "readings", ...[...hits].sort(order).map((r) => reading(site, r))),
         ...x.tensions.map((n) => el("p", "tension", `Apparent tension: ${n.summary}`,
           ...n.resolutions.map((s) => el("span", "meta", ` Resolved by ${s.kind}: ${s.note}`)))));
-      cards.push(card(x.title, `${many(hits.length, "reading", "readings")} · ${many(x.tensions.length, "tension", "tensions")}`, body, narrowed));
+      cards.push(card(x.title, `${many(hits.length, "reading", "readings")} · ${many(x.tensions.length, "tension", "tensions")}`, body,
+        narrowed || (!wasNarrowed && open.has(x.title))));
     }
+    wasNarrowed = narrowed;
     $("topics").replaceChildren(...(cards.length ? cards : [el("p", "empty", "No reading matches. Clear the filters to see all of them.")]));
     $("count").textContent = `${found} of ${many(t.readings, "reading", "readings")}`;
     const now = new URLSearchParams();

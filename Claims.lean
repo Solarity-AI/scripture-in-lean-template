@@ -8,3 +8,9 @@ import SampleLean
 #print axioms SampleLean.canon_verses
 #print axioms SampleLean.textKjv_matches
 #print axioms SampleLean.topics_ok
+#print axioms Scripture.Calendar.Cal.round_trip
+#print axioms Scripture.Calendar.Hebrew.year_lengths
+#print axioms Scripture.Calendar.Hebrew.new_year_weekday
+#print axioms Scripture.Calendar.Western.easter_range
+#print axioms Scripture.Calendar.Eastern.easter_range
+#print axioms Scripture.Calendar.published_dates

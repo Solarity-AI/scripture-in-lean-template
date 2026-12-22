@@ -36,6 +36,37 @@
    "theorem": "SampleLean.topics_ok",
    "file": "SampleLean/generated/Topics.lean",
    "headline": true
+  },
+  {
+   "claim": "A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun",
+   "theorem": "Scripture.Calendar.Cal.round_trip",
+   "file": "Scripture/Calendar/Basic.lean",
+   "headline": true
+  },
+  {
+   "claim": "A year of the fixed Hebrew calendar has 353, 354, 355, 383, 384 or 385 days, from year 2 on",
+   "theorem": "Scripture.Calendar.Hebrew.year_lengths",
+   "file": "Scripture/Calendar/Hebrew.lean"
+  },
+  {
+   "claim": "The Hebrew New Year never falls on a Sunday, a Wednesday or a Friday, from year 2 on",
+   "theorem": "Scripture.Calendar.Hebrew.new_year_weekday",
+   "file": "Scripture/Calendar/Hebrew.lean"
+  },
+  {
+   "claim": "The Western Easter falls from 22 March to 25 April in the Gregorian calendar",
+   "theorem": "Scripture.Calendar.Western.easter_range",
+   "file": "Scripture/Calendar/Easter.lean"
+  },
+  {
+   "claim": "The Eastern Easter falls from 22 March to 25 April in the Julian calendar",
+   "theorem": "Scripture.Calendar.Eastern.easter_range",
+   "file": "Scripture/Calendar/Easter.lean"
+  },
+  {
+   "claim": "The calendars give 26 dates and 14 Easter Sundays as they are published",
+   "theorem": "Scripture.Calendar.published_dates",
+   "file": "Scripture/Calendar/Known.lean"
   }
  ],
  "notProved": [
@@ -46,8 +77,13 @@
   {
    "claim": "That a paraphrase matches its source",
    "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+  },
+  {
+   "claim": "On which evening an observed month begins",
+   "why": "The calendars here are calculated; a sighted moon is not a calculation"
   }
  ],
+ "pages": [],
  "texts": [
   {
    "id": "jps1917",
