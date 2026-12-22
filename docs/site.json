@@ -1,0 +1,16 @@
+{
+"totals": {"verses": 2, "chapters": 1, "books": 1, "topics": 1, "readings": 2, "agreed": 0, "tensions": 1},
+"books": [{"id": "psalm-117", "name": "Psalm 117", "chapters": 1, "verses": 2}],
+"texts": [{"id": "jps1917", "name": "JPS 1917 (English)", "language": "en", "units": 2}, {"id": "kjv", "name": "King James Version (English)", "language": "en", "units": 2}],
+"schools": [{"id": "rabbinic", "name": "Rabbinic"}, {"id": "protestant", "name": "Protestant"}],
+"tables": [
+
+],
+"topics": [
+{"id": "nations", "title": "Who is called to praise", "summary": "The psalm calls all nations to praise and gives the mercy shown toward us as the reason. Sources differ on how the 2 halves join.", "keyVerses": ["psalm-117 1:1", "psalm-117 1:2"], "readings": [
+{"id": "rabbinic-yosei-nations", "verses": ["psalm-117 1:1", "psalm-117 1:2"], "school": "rabbinic", "scholar": "Rabbi Yosei", "work": "Babylonian Talmud, Pesachim, William Davidson Edition", "locator": "118b", "url": "https://www.sefaria.org/Pesachim.118b", "claim": "Rabbi Yosei, quoted by his son, reads the nations as praising God for the mighty acts done before their eyes. Israel, which received those acts, has all the more reason to give thanks.", "rules": [], "check": "open"},
+{"id": "protestant-henry-nations", "verses": ["psalm-117 1:1"], "school": "protestant", "scholar": "Matthew Henry", "work": "Commentary on the Whole Bible, volume 3", "locator": "On Psalm 117", "url": "https://www.ccel.org/ccel/henry/mhc3.Ps.cxviii.html", "claim": "Matthew Henry takes Romans 15:11 as the key to the psalm and reads the call to all nations as foretelling that the gospel would be preached to the Gentiles.", "rules": [], "check": "open"}
+], "tensions": [{"id": "nations-now-or-later", "a": "rabbinic-yosei-nations", "b": "protestant-henry-nations", "summary": "1 reading ties the nations' praise to acts they have seen; the other ties it to a later message sent to them.", "state": "open", "resolutions": []}]}
+],
+"verses": {"psalm-117 1:1": [{"text": "jps1917", "verse": "O praise the LORD, all ye nations; Laud Him, all ye peoples."}, {"text": "kjv", "verse": "O praise the Lord, all ye nations: praise him, all ye people."}], "psalm-117 1:2": [{"text": "jps1917", "verse": "For His mercy is great toward us; And the truth of the LORD endureth for ever. Hallelujah."}, {"text": "kjv", "verse": "For his merciful kindness is great toward us: and the truth of the Lord endureth for ever. Praise ye the Lord."}]}
+}

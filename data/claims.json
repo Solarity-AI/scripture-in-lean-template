@@ -1,0 +1,31 @@
+{
+  "proved": [
+    {
+      "claim": "The sample text has 2 verses",
+      "theorem": "SampleLean.canon_verses",
+      "file": "SampleLean/generated/Texts.lean",
+      "headline": true
+    },
+    {
+      "claim": "The King James text opens and ends where the canon says",
+      "theorem": "SampleLean.textKjv_matches",
+      "file": "SampleLean/generated/Texts.lean"
+    },
+    {
+      "claim": "Every cited verse exists, every reading can be followed, and both schools are present in the topic",
+      "theorem": "SampleLean.topics_ok",
+      "file": "SampleLean/generated/Topics.lean",
+      "headline": true
+    }
+  ],
+  "not_proved": [
+    {
+      "claim": "Which reading is right",
+      "why": "Readings are shown side by side, with no verdict"
+    },
+    {
+      "claim": "That a paraphrase matches its source",
+      "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+    }
+  ]
+}
