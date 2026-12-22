@@ -1,0 +1,67 @@
+{
+ "title": "Scripture in Lean: the template",
+ "lead": "The shared parts of every scripture repo by Solarity AI: a pinned text, cited readings side by side, and claims that Lean 4 proves. The sample here is Psalm 117, the shortest psalm, with 2 verses.",
+ "tradition": "Sample: Judaism and Christianity",
+ "repo": "scripture-in-lean-template",
+ "books": [
+  {
+   "id": "psalm-117",
+   "name": "Psalm 117"
+  }
+ ],
+ "schools": [
+  {
+   "id": "rabbinic",
+   "name": "Rabbinic"
+  },
+  {
+   "id": "protestant",
+   "name": "Protestant"
+  }
+ ],
+ "proved": [
+  {
+   "claim": "The sample text has 2 verses",
+   "theorem": "SampleLean.canon_verses",
+   "file": "SampleLean/generated/Texts.lean",
+   "headline": true
+  },
+  {
+   "claim": "The King James text opens and ends where the canon says",
+   "theorem": "SampleLean.textKjv_matches",
+   "file": "SampleLean/generated/Texts.lean"
+  },
+  {
+   "claim": "Every cited verse exists, every reading can be followed, and both schools are present in the topic",
+   "theorem": "SampleLean.topics_ok",
+   "file": "SampleLean/generated/Topics.lean",
+   "headline": true
+  }
+ ],
+ "notProved": [
+  {
+   "claim": "Which reading is right",
+   "why": "Readings are shown side by side, with no verdict"
+  },
+  {
+   "claim": "That a paraphrase matches its source",
+   "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"
+  }
+ ],
+ "texts": [
+  {
+   "id": "jps1917",
+   "name": "JPS 1917 (English)",
+   "language": "en",
+   "license": "Public domain (as marked by Sefaria)",
+   "source": "https://www.sefaria.org/Psalms.117"
+  },
+  {
+   "id": "kjv",
+   "name": "King James Version (English)",
+   "language": "en",
+   "license": "Public domain in the United States; Crown letters patent apply in the United Kingdom",
+   "source": "https://github.com/scrollmapper/bible_databases"
+  }
+ ]
+}

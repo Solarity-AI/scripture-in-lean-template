@@ -1,0 +1,52 @@
+{
+  "repo": "scripture-in-lean-template",
+  "title": "Scripture in Lean: the template",
+  "lib": "SampleLean",
+  "site": "https://solarity-ai.github.io/scripture-in-lean-template/",
+  "lead": "The shared parts of every scripture repo by Solarity AI: a pinned text, cited readings side by side, and claims that Lean 4 proves. The sample here is Psalm 117, the shortest psalm, with 2 verses.",
+  "tradition": "Sample: Judaism and Christianity",
+  "books": [
+    {
+      "id": "psalm-117",
+      "name": "Psalm 117"
+    }
+  ],
+  "canon_text": "jps1917",
+  "texts": [
+    {
+      "id": "jps1917",
+      "name": "JPS 1917 (English)",
+      "language": "en",
+      "license": "Public domain (as marked by Sefaria)",
+      "source": "https://www.sefaria.org/Psalms.117"
+    },
+    {
+      "id": "kjv",
+      "name": "King James Version (English)",
+      "language": "en",
+      "license": "Public domain in the United States; Crown letters patent apply in the United Kingdom",
+      "source": "https://github.com/scrollmapper/bible_databases"
+    }
+  ],
+  "schools": [
+    {
+      "id": "rabbinic",
+      "name": "Rabbinic"
+    },
+    {
+      "id": "protestant",
+      "name": "Protestant"
+    }
+  ],
+  "topics": [
+    "nations"
+  ],
+  "scripture_names": [
+    "Psalm",
+    "Psalms",
+    "Bible",
+    "Tanakh"
+  ],
+  "banned": [],
+  "min_readings": 2
+}
