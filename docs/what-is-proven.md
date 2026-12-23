@@ -9,7 +9,7 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 
 | Claim | Theorem | File | State |
 | --- | --- | --- | --- |
-| The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
+| The sample text has 2 verses | `textJps1917_count` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
 | The King James text opens and ends where the canon says | `textKjv_matches` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
 | Every cited verse exists, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](../SampleLean/generated/Topics.lean) | proven |
 | A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](../Scripture/Calendar/Basic.lean) | proven |

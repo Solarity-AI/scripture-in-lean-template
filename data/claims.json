@@ -2,7 +2,7 @@
   "proved": [
     {
       "claim": "The sample text has 2 verses",
-      "theorem": "SampleLean.canon_verses",
+      "theorem": "SampleLean.textJps1917_count",
       "file": "SampleLean/generated/Texts.lean",
       "headline": true
     },
