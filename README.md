@@ -22,7 +22,7 @@ It builds the proofs and runs every check. `bash start.sh --serve` also shows th
 | Claim | Theorem | File | State |
 | --- | --- | --- | --- |
 | The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](SampleLean/generated/Texts.lean) | proven |
-| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](SampleLean/generated/Topics.lean) | proven |
+| Every cited verse exists, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](SampleLean/generated/Topics.lean) | proven |
 | A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](Scripture/Calendar/Basic.lean) | proven |
 
 | Claim | Why | State |
@@ -46,7 +46,7 @@ All 9 claims with their proofs: [docs/what-is-proven.md](docs/what-is-proven.md)
 
 5. The README keeps its draft line until a scholar has reviewed the repo.
 
-6. No `sorry`, `axiom` or `native_decide`: `tools/audit.py` fails on each and prints the axioms behind every claim.
+6. No `sorry`, `axiom` or `native_decide`: `tools/audit.py` fails on each, and on a claim that needs an axiom beyond Lean's 3 standard ones.
 
 7. 1 pinned Lean version and no Mathlib (the large mathematics library).
 

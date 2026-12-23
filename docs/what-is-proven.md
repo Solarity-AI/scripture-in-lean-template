@@ -11,7 +11,7 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | --- | --- | --- | --- |
 | The sample text has 2 verses | `canon_verses` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
 | The King James text opens and ends where the canon says | `textKjv_matches` | [SampleLean/generated/Texts.lean](../SampleLean/generated/Texts.lean) | proven |
-| Every cited verse exists, every reading can be followed, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](../SampleLean/generated/Topics.lean) | proven |
+| Every cited verse exists, and both schools are present in the topic | `topics_ok` | [SampleLean/generated/Topics.lean](../SampleLean/generated/Topics.lean) | proven |
 | A date taken from any of the 10 calendars here to any other and back is the same date, from the day both have begun | `Scripture.Calendar.Cal.round_trip` | [Scripture/Calendar/Basic.lean](../Scripture/Calendar/Basic.lean) | proven |
 | A year of the fixed Hebrew calendar has 353, 354, 355, 383, 384 or 385 days, from year 2 on | `Scripture.Calendar.Hebrew.year_lengths` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) | proven |
 | The Hebrew New Year never falls on a Sunday, a Wednesday or a Friday, from year 2 on | `Scripture.Calendar.Hebrew.new_year_weekday` | [Scripture/Calendar/Hebrew.lean](../Scripture/Calendar/Hebrew.lean) | proven |
@@ -29,4 +29,4 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 
 ## How to check it yourself
 
-`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then prints which axioms the claims rest on: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and `sorry`, `axiom` and `native_decide` fail the build.
+`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then reads the axioms behind every claim: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and a `sorry`, `axiom` or `native_decide` fails the check.

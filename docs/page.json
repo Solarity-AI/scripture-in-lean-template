@@ -32,7 +32,7 @@
    "file": "SampleLean/generated/Texts.lean"
   },
   {
-   "claim": "Every cited verse exists, every reading can be followed, and both schools are present in the topic",
+   "claim": "Every cited verse exists, and both schools are present in the topic",
    "theorem": "SampleLean.topics_ok",
    "file": "SampleLean/generated/Topics.lean",
    "headline": true
